@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first admitted size is two. Sizes zero and one are outside the source domain, and no upper bound is imposed.",
+      "clause": "dimension-and-indices",
+      "conclusion": "The absolute-trace equality is required uniformly for every size in the stated domain. The same size occurs on both sides.",
+      "definitions": "The matrix has both index types equal to the finite type of the given size. Adding one to an index value yields the source range from one through that size.",
+      "dependencies": "The dimension and index domains use Mathlib natural numbers and finite index types. Indexing requires no extra mathematical hypothesis.",
+      "hypotheses": "The only restriction on the dimension is the source inequality. The finite types enforce valid row and column indices everywhere.",
+      "nonvacuity": "Dimensions two and three meet the inequality and give both actual matrices and eligible pairs of indices.",
+      "quantifiers": "The source dimensions are exactly the natural numbers greater than one. The Lean quantifier ranges over every such dimension.",
+      "scope_and_credit": "The dimension and one-based square shape come from the first conjecture in Stefano Spezia’s OEIS entry A330700.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-based index equal to three uses the second branch exactly when the other index is also at least three. At size two the product branch covers all entries.",
+      "clause": "perimeter-matrix-entries",
+      "conclusion": "The resulting matrix supplies both diagonal and off-diagonal entries of each order-two principal determinant in the target.",
+      "definitions": "The Lean condition compares both shifted indices to three with logical or. In the first branch the rational entry is their product. In the second it is twice their sum minus four.",
+      "dependencies": "The condition is evaluated on natural indices and subtraction is evaluated over the rationals, preserving the exact integer entry values.",
+      "hypotheses": "The branches use only the source cutoff on the one-based indices, whose validity follows from their finite index types.",
+      "nonvacuity": "At size three both branches occur. The first row uses the product branch and the bottom-right entry is eight.",
+      "quantifiers": "For every admitted dimension the entry formula specifies every row and column pair in the matrix.",
+      "scope_and_credit": "The piecewise definition is present in the first conjecture itself. The cross-reference to A330287 points to the same matrix family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal and decreasing pairs contribute zero. At size two there is exactly one increasing pair and the coefficient in question is the constant term.",
+      "clause": "second-exterior-trace",
+      "conclusion": "The double sum is the signed second exterior trace. In the monic characteristic polynomial it is also the coefficient at degree equal to the size minus two.",
+      "definitions": "For an increasing pair the summand is the product of the two diagonal entries minus the product of the two off-diagonal entries. These are the diagonal entries of the second exterior power in its ordered-pair basis.",
+      "dependencies": "The encoding uses finite sums and the two-by-two determinant formula. The trace is the sum of the exterior-power diagonal entries, the principal minors cited in the source.",
+      "hypotheses": "The matrix is square. The condition that the first index is smaller than the second encodes the two-element principal index set.",
+      "nonvacuity": "Already at size two the set of principal index pairs is inhabited, and the size-three example has three such pairs.",
+      "quantifiers": "The two sums range over all finite row index values, and the increasing index condition represents each unordered pair of distinct indices once.",
+      "scope_and_credit": "The characteristic coefficient and principal-minor formulations are equivalent alternatives given by Spezia in the same first conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality includes the smallest permitted dimension and keeps the same formula at every larger dimension, including the term at dimension three.",
+      "clause": "absolute-trace-and-scalar",
+      "conclusion": "The usual absolute value of the complete signed trace is equated to the exact scalar sequence term. The displayed equality is the proposition Spezia conjectured.",
+      "definitions": "The natural dimension is cast to a rational before forming the product of the dimension minus one, the dimension, and twice its square plus four times the dimension minus one, divided by six.",
+      "dependencies": "The conclusion depends on the preceding piecewise matrix and signed principal-minor sum, using exact rational arithmetic and its ordinary absolute value.",
+      "hypotheses": "The inequality on the dimension is the sole size assumption. Six is a fixed nonzero denominator over the rationals.",
+      "nonvacuity": "Dimension three satisfies the hypothesis, and the reported unequal values constitute a witness against the universal equality.",
+      "quantifiers": "The outer universal quantifier applies the equality to every admitted dimension, with exterior order fixed at two throughout.",
+      "scope_and_credit": "The scalar is in the heading of Spezia’s A330700 entry. The nearby conjecture on exterior orders above two has its own recorded target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain permits the second exterior power from dimension two onward. Rational subtraction and division preserve signed minors and the exact formula at these dimensions.",
+      "clause": "exact-rational-interpretation",
+      "conclusion": "The equality compares exact values, including the ordinary absolute value on the left and exact division on the right.",
+      "definitions": "The matrix type, the double sum, and the dimension cast are rational. The absolute value is applied after the full sum and the denominator divides the full numerator.",
+      "dependencies": "The natural-to-rational casts and ordered field operations come from Mathlib. These operations preserve the signed determinant sum and the exact rational quotient.",
+      "hypotheses": "The integer assumption on dimension and indices is enforced by natural numbers with the dimension bound and by finite indices shifted to start at one.",
+      "nonvacuity": "The type and bound admit dimension three, where all matrix entries and both comparison values are exactly represented.",
+      "quantifiers": "At every allowed positive integer dimension, each indexed matrix entry and the final scalar calculation have the same rational interpretation.",
+      "scope_and_credit": "The rational presentation makes explicit the exact arithmetic of the original OEIS sequence and the integer perimeter matrix attributed to Spezia.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ed70bd09cdf900d7bdbd84bb660e2a9f08e7a2afe9574bd968933c039a4f3d70",
+  "repository": "lean4human/L4H-20261211-001805-964D-SpeziaPerimeterSecondExteriorTrace",
+  "reviewer_operation": "site-review-jENBG4v3GYN3Q6n6VHOW6byNGyFlgyenpPL0uaoQ3GU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the original sequence formula and the first conjecture of A330700 with the frozen manuscript and Lean statement. The clauses cover every admitted dimension, the one-based size and entry formula, the signed sum representing the order-two trace, the absolute value, and the exact sequence expression. The manuscript’s equivalent characteristic coefficient and the dimension-three counterexample have also been checked against their stated roles. The second conjecture appears in its own paragraph and has a separate permanent problem ID.",
+  "source_digest": "32f9003214a0b6ef6e9eba81328670718deddef6cc71e600a40bb7cbe64f8806",
+  "target_id": "proposition"
+}
