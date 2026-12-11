@@ -24,6 +24,30 @@
           "value": "这个猜想询问周长矩阵二阶外幂迹的绝对值是否等于给定数列。反例表明，在三阶矩阵上，二阶主子式之和的绝对值就已经偏离了数列的对应项。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension two is included and has one principal pair. The cutoff at the one-based index three uses the second branch only when both indices reach the cutoff.",
+        "correspondence": {
+          "conclusion": "The absolute value of the signed trace must equal the displayed sequence term, with the source numerator and division by six preserved over the rationals.",
+          "correspondence": "The increasing pairs of finite indices correspond exactly to two-element principal index sets. Each summand is the associated determinant, which is a diagonal entry of the second exterior power.",
+          "definitions": "The perimeter matrix uses the product of the one-based indices when either index is below three. Otherwise it uses twice their sum minus four. The signed trace is the sum of the two-by-two principal determinants.",
+          "hypotheses": "The dimension is an integer greater than one. The row and column indices each run from one through that dimension.",
+          "reviewer": "site-review-jENBG4v3GYN3Q6n6VHOW6byNGyFlgyenpPL0uaoQ3GU",
+          "scope": "The target retains the first conjecture as a universal equality. The documented counterexample concerns that equality, and the adjacent conjecture treats all exterior orders greater than two separately.",
+          "source_statement": "The first conjecture in the Comments section of Stefano Spezia’s OEIS entry A330700 requires the absolute second exterior trace of the perimeter matrix to equal the sequence term at every integer dimension greater than one."
+        },
+        "dependencies": "The Lean statement uses Mathlib finite index types, rational matrices, finite sums, and rational arithmetic. The equivalence to the exterior trace uses the order-two principal minors stated by Spezia.",
+        "domains": "Natural dimensions above one coincide with the source integer dimensions above one. Finite indices shifted by one implement the original indexing, and entries and scalar operations use rational numbers.",
+        "evidence": {
+          "audit_sha256": "4028de3b443a86ad2b8e1d0e1fadd77a4db0e23e454a0a64ab8c5cb8ebbba0fd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ed70bd09cdf900d7bdbd84bb660e2a9f08e7a2afe9574bd968933c039a4f3d70"
+        },
+        "nonvacuity": "The domain contains dimensions two and three. At dimension three the defined matrix has three principal pairs, and the documented absolute value five differs from the prescribed term twenty-nine.",
+        "preparer": "site-publication-c4dd57a4bd0e4c253009cadda2f61397876b68d3",
+        "reviewer": "site-review-jENBG4v3GYN3Q6n6VHOW6byNGyFlgyenpPL0uaoQ3GU",
+        "source_sha256": "32f9003214a0b6ef6e9eba81328670718deddef6cc71e600a40bb7cbe64f8806",
+        "target_digest": "c70b9e7a1da995d420dc2e172c05cc43d06b62e485508960319b200e2ad3d1b2"
+      },
       "source": {
         "authors": [
           "Stefano Spezia"
@@ -34,7 +58,7 @@
         "revision": "c4dd57a4bd0e4c253009cadda2f61397876b68d3",
         "sha256": "32f9003214a0b6ef6e9eba81328670718deddef6cc71e600a40bb7cbe64f8806"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c70b9e7a1da995d420dc2e172c05cc43d06b62e485508960319b200e2ad3d1b2"
     }
   }
